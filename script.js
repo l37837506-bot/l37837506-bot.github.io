@@ -188,7 +188,7 @@
   }
 
   function cards() {
-    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .contact-card, .feature, .pager-link, .code-window');
+    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window');
     gsap.set(targets, { y: 48, autoAlpha: 0 });
     ScrollTrigger.batch(targets, {
       start: 'top 90%',
