@@ -407,6 +407,8 @@ a:hover { color: var(--accent-dark); }
 .work-grid > li:nth-child(2) { --stack: 1; }
 .work-grid > li:nth-child(3) { --stack: 2; }
 .work-grid > li:nth-child(4) { --stack: 3; }
+.work-grid > li:nth-child(5) { --stack: 4; }
+.work-grid > li:nth-child(6) { --stack: 5; }
 .work-card {
   display: flex;
   flex-direction: column;
@@ -949,6 +951,34 @@ a:hover { color: var(--accent-dark); }
   color: var(--ink);
 }
 .feature p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+/* Row-header tables (study facts) */
+.results th[scope="row"] {
+  width: 9em;
+  vertical-align: top;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Two-bar rate comparison (MediBot dashboard page) */
+.rate-compare { display: grid; gap: 14px; max-width: 40em; }
+.rate-compare figcaption { margin-bottom: 2px; }
+.rate-row {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  gap: 16px;
+}
+.rate-label { font-size: 15px; font-weight: 500; color: var(--ink); }
+.rate-track { height: 12px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+.rate-fill { display: block; width: var(--v); height: 100%; background: var(--accent); border-radius: inherit; }
+.rate-row:first-of-type .rate-fill { background: #9DB8E3; }
+.rate-value {
+  font: 500 15px var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
 
 .steps-compact { margin-top: 0; }
 .steps-compact .step { padding-bottom: 18px; }

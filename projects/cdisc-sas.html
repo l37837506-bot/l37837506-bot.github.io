@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDISC pilot trial data in SAS — Chaehyeon Lee</title>
+  <meta name="description" content="A SAS project on CDISC's public Alzheimer's disease trial data (CDISCPILOT01): data validation, demographics by treatment arm, and an ANCOVA on 24-week ADAS-Cog change.">
+  <meta name="theme-color" content="#F2F4F8">
+  <link rel="canonical" href="https://l37837506-bot.github.io/projects/cdisc-sas.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://l37837506-bot.github.io/projects/cdisc-sas.html">
+  <meta property="og:title" content="Validating and analysing CDISC pilot trial data in SAS — Chaehyeon Lee">
+  <meta property="og:description" content="A SAS project on CDISC's public Alzheimer's disease trial data (CDISCPILOT01): data validation, demographics by treatment arm, and an ANCOVA on 24-week ADAS-Cog change.">
+  <meta property="og:image" content="https://l37837506-bot.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // Hide the hero only while the intro animation is about to run (script.js); never leave it hidden.
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 3000);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body id="top" class="detail-page">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html" aria-label="Chaehyeon Lee, portfolio home">CL</a>
+      <nav aria-label="Portfolio sections">
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#highlights" class="is-active">Highlights</a></li>
+          <li><a href="../index.html#career">Career</a></li>
+          <li><a href="../index.html#project">Project</a></li>
+          <li><a href="../index.html#education">Education</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/chaehyeon-lee123" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="detail-hero band-soft">
+      <div class="container">
+        <a class="back-link" href="../index.html#highlights"><span aria-hidden="true">←</span> All highlights</a>
+        <p class="kicker accent">Highlight 03 · 2026 · Independent project</p>
+        <h1 class="detail-title"><span class="detail-title-text">Validating and analysing CDISC pilot trial data in SAS</span></h1>
+        <p class="detail-lede">Following clinical trial data from checking to summary to analysis, using the public CDISC pilot study on mild to moderate Alzheimer's disease.</p>
+        <dl class="detail-facts">
+          <div><dt class="kicker">Period</dt><dd>Nov 2026</dd></div>
+          <div><dt class="kicker">Tool</dt><dd>SAS OnDemand for Academics (SAS Studio)</dd></div>
+          <div><dt class="kicker">Data</dt><dd>SDTM DM, VS, AE · ADaM ADQSADAS</dd></div>
+          <div><dt class="kicker">Code</dt><dd><a href="https://github.com/l37837506-bot/cdisc-pilot-sas-analysis" target="_blank" rel="noopener">GitHub repository <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s01-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s01-h"><span class="sec-num">01</span> <span class="sec-label">Background</span></h2>
+          <p class="sec-sub">Why public pilot data</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>I wanted to follow, step by step, how clinical trial data is checked, summarised and analysed once it has been collected. Real trial data is not available to me, so I used CDISCPILOT01 — the case-study data CDISC built to try out its SDTM and ADaM standards, now widely used for standards training and programming practice.</p>
+          </div>
+          <table class="results">
+            <caption class="sr-only">About the CDISCPILOT01 study</caption>
+            <tbody>
+              <tr><th scope="row">Design</th><td>Phase 2, randomised, multicentre, double-blind, placebo-controlled, parallel-group</td></tr>
+              <tr><th scope="row">Arms</th><td>Placebo · xanomeline skin patch, low dose (54 mg) · high dose (81 mg)</td></tr>
+              <tr><th scope="row">Subjects</th><td>254 randomised (86 / 84 / 84)</td></tr>
+              <tr><th scope="row">Efficacy</th><td>Change in ADAS-Cog(11) at week 24, CIBIC+</td></tr>
+              <tr><th scope="row">Source</th><td>PHUSE's copy in <a href="https://github.com/phuse-org/phuse-scripts" target="_blank" rel="noopener">phuse-scripts</a>, downloaded into SAS with PROC HTTP</td></tr>
+            </tbody>
+          </table>
+          <figure class="code-window">
+            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>workflow — CDISCPILOT01</figcaption>
+<pre><code><span class="c">/* One SAS program, run top to bottom */</span>
+<span class="k">0</span>  data prep        <span class="s">PROC HTTP</span>
+<span class="k">1</span>  validation       <span class="s">DATA step · 5 rules → check list (.xlsx)</span>
+<span class="k">2</span>  demographics     <span class="s">PROC MEANS · PROC FREQ</span>
+<span class="k">3</span>  efficacy         <span class="s">PROC GLM (ANCOVA)</span></code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s02-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s02-h"><span class="sec-num">02</span> <span class="sec-label">Validation</span></h2>
+          <p class="sec-sub">Five rules, 63 records to check</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>A small version of the checks a data management team runs. Records caught by any rule were collected into an Excel check list; each rule writes its own row, so a record that breaks two rules is never dropped.</p>
+          </div>
+          <table class="results">
+            <caption class="sr-only">Validation rules and flagged records</caption>
+            <thead>
+              <tr><th scope="col">Rule</th><th scope="col">Domain</th><th scope="col" class="num">Records</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Age under 50 or over 100</td><td>DM</td><td class="num">0</td></tr>
+              <tr><td>Systolic blood pressure under 60 or over 250</td><td>VS</td><td class="num">0</td></tr>
+              <tr><td>Adverse event start date has only year–month or year</td><td>AE</td><td class="num">26</td></tr>
+              <tr><td>Death, hospitalisation etc. is Y, but serious AE (AESER) is not</td><td>AE</td><td class="num">33</td></tr>
+              <tr><td>Causality (AEREL) missing</td><td>AE</td><td class="num">4</td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td class="num">63</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>One record of sudden death had death marked Y but seriousness marked N; 26 of the 33 seriousness mismatches were hospitalisation-only cases. Partial dates are allowed in SDTM, so I treated them as records to confirm rather than errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s03-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s03-h"><span class="sec-num">03</span> <span class="sec-label">Demographics</span></h2>
+          <p class="sec-sub">254 randomised subjects by arm</p>
+        </header>
+
+        <div class="sec-body">
+          <table class="results">
+            <caption class="sr-only">Selected demographics by treatment arm</caption>
+            <thead>
+              <tr><th scope="col"></th><th scope="col" class="num">Placebo (86)</th><th scope="col" class="num">Low dose (84)</th><th scope="col" class="num">High dose (84)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Age, mean (SD)</td><td class="num">75.2 (8.6)</td><td class="num">75.7 (8.3)</td><td class="num">74.4 (7.9)</td></tr>
+              <tr><td>Over 80, n (%)</td><td class="num">30 (34.9)</td><td class="num">29 (34.5)</td><td class="num">18 (21.4)</td></tr>
+              <tr><td>Female, n (%)</td><td class="num">53 (61.6)</td><td class="num">50 (59.5)</td><td class="num">40 (47.6)</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>Mean age was similar across arms. The high-dose arm had more men and fewer subjects over 80 than the other two.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s04-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s04-h"><span class="sec-num">04</span> <span class="sec-label">Efficacy</span></h2>
+          <p class="sec-sub">ADAS-Cog(11) change at week 24</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>Higher ADAS-Cog scores mean worse cognition. Baseline scores differed between arms (about 24 points in placebo and low dose, 21.3 in high dose), so I compared change from baseline with an ANCOVA adjusting for baseline, in the 234 efficacy-population subjects with a week-24 record.</p>
+          </div>
+          <figure class="code-window">
+            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>ancova.sas</figcaption>
+<pre><code><span class="k">proc glm</span> data=wk24;
+  <span class="k">class</span> trtpn;
+  <span class="k">model</span> chg = trtpn base;                          <span class="c">/* change = arm + baseline */</span>
+  <span class="k">lsmeans</span> trtpn / pdiff=control(<span class="s">'0'</span>) cl adjust=t;  <span class="c">/* each dose vs placebo */</span>
+<span class="k">run</span>;</code></pre>
+          </figure>
+          <table class="results">
+            <caption class="sr-only">ANCOVA results by treatment arm</caption>
+            <thead>
+              <tr><th scope="col">Arm</th><th scope="col" class="num">n</th><th scope="col" class="num">Adj. mean</th><th scope="col" class="num">vs placebo (95% CI)</th><th scope="col" class="num">p</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Placebo</td><td class="num">79</td><td class="num">2.56</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Low dose</td><td class="num">81</td><td class="num">2.02</td><td class="num">−0.54 (−2.19, 1.10)</td><td class="num">0.5151</td></tr>
+              <tr><td>High dose</td><td class="num">74</td><td class="num">1.43</td><td class="num">−1.13 (−2.82, 0.56)</td><td class="num">0.1902</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>All three arms worsened over 24 weeks, and the higher the dose, the smaller the rise — but neither dose differed significantly from placebo (overall treatment effect <span class="nowrap">p = 0.4232</span>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s05-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s05-h"><span class="sec-num">05</span> <span class="sec-label">Takeaways</span></h2>
+          <p class="sec-sub">What I learned and what is missing</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>Two things stuck with me: a value that is wrong is not the same as a value that needs checking, and when arms start from different baselines, an ANCOVA that adjusts for baseline is the fairer comparison. On the SAS side, I got used to selecting analysis sets with WHERE, keeping matching records with OUTPUT and stacking results with SET.</p>
+            <p>The limits are real: with public example data there was no query-and-response cycle; five rules are far fewer than a real validation plan; the model includes baseline only, so numbers may differ from the official analysis; and the two dose comparisons are not adjusted for multiplicity. Next I want to derive ADSL from SDTM myself and build adverse-event summary tables.</p>
+          </div>
+          <p class="tags"><span>SAS</span><span>CDISC SDTM · ADaM</span><span>Data Validation</span><span>ANCOVA</span><span>Clinical Trials</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided detail-more" aria-label="More highlights">
+      <div class="container detail-pager">
+        <a class="card pager-link" href="../index.html#highlights">
+          <span class="kicker">Back</span>
+          <span class="pager-title"><span aria-hidden="true">←</span> All highlights</span>
+        </a>
+        <a class="card pager-link pager-next" href="modular-robotics.html">
+          <span class="kicker">Next highlight · 04</span>
+          <span class="pager-title">Modular robotics programme <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer band-soft">
+    <div class="container footer-inner">
+      <p>© 2026 Chaehyeon Lee</p>
+      <p>AI &amp; Robotics Education · Bio &amp; Healthcare Data</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+</body>
+</html>
