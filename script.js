@@ -1,6 +1,23 @@
 /* Motion layer — GSAP 3.13 with ScrollTrigger and SplitText.
    Progressive enhancement only: without JS, without the CDN, or with
    prefers-reduced-motion, the page stays fully readable and static. */
+// Language switch (KO · EN): on the main page, land on the same section in the other language.
+(function () {
+  var onMain = !document.querySelector('.detail-hero');
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-switch a[hreflang]'), function (link) {
+    link.addEventListener('click', function () {
+      if (!onMain || link.getAttribute('aria-current') === 'page') return;
+      // The section whose top has passed 40% of the viewport, same rule as the nav highlight.
+      var hash = '';
+      Array.prototype.forEach.call(document.querySelectorAll('.nav-links a[href^="#"]'), function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) hash = a.getAttribute('href');
+      });
+      link.href = link.href.split('#')[0] + hash;
+    });
+  });
+})();
+
 (function () {
   'use strict';
 

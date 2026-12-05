@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDISC 파일럿 임상시험 데이터 SAS 분석 — 이채현</title>
+  <meta name="description" content="CDISC 공개 알츠하이머병 임상시험 데이터(CDISCPILOT01)로 데이터 검증, 투약군별 인구학적 특성, 24주 ADAS-Cog 변화량 ANCOVA를 SAS로 수행한 프로젝트.">
+  <meta name="theme-color" content="#F2F4F8">
+  <link rel="canonical" href="https://l37837506-bot.github.io/ko/projects/cdisc-sas.html">
+  <link rel="alternate" hreflang="en" href="https://l37837506-bot.github.io/projects/cdisc-sas.html">
+  <link rel="alternate" hreflang="ko" href="https://l37837506-bot.github.io/ko/projects/cdisc-sas.html">
+  <link rel="alternate" hreflang="x-default" href="https://l37837506-bot.github.io/projects/cdisc-sas.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://l37837506-bot.github.io/ko/projects/cdisc-sas.html">
+  <meta property="og:title" content="SAS로 CDISC 파일럿 임상시험 데이터 검증·분석하기 — 이채현">
+  <meta property="og:description" content="CDISC 공개 알츠하이머병 임상시험 데이터(CDISCPILOT01)로 데이터 검증, 투약군별 인구학적 특성, 24주 ADAS-Cog 변화량 ANCOVA를 SAS로 수행한 프로젝트.">
+  <meta property="og:image" content="https://l37837506-bot.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    // Hide the hero only while the intro animation is about to run (script.js); never leave it hidden.
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 3000);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous" defer></script>
+  <script src="../../script.js" defer></script>
+</head>
+<body id="top" class="detail-page">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html" aria-label="이채현, 포트폴리오 홈">CL</a>
+      <nav aria-label="포트폴리오 섹션">
+        <ul class="nav-links">
+          <li><a href="../index.html#about">소개</a></li>
+          <li><a href="../index.html#highlights">하이라이트</a></li>
+          <li><a href="../index.html#career">경력</a></li>
+          <li><a href="../index.html#projects" class="is-active">프로젝트</a></li>
+          <li><a href="../index.html#education">학력</a></li>
+          <li><a href="../index.html#experience">대외활동</a></li>
+          <li><a href="../index.html#skills">기술</a></li>
+          <li><a href="../index.html#contact">연락처</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="언어">
+          <a href="cdisc-sas.html" lang="ko" hreflang="ko" aria-current="page">KO</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <a href="../../projects/cdisc-sas.html" lang="en" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/chaehyeon-lee123" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="detail-hero band-soft">
+      <div class="container">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>
+        <p class="kicker accent">프로젝트 01 · 2026 · 개인 프로젝트</p>
+        <h1 class="detail-title"><span class="detail-title-text">SAS로 CDISC 파일럿 임상시험 데이터 검증·분석하기</span></h1>
+        <p class="detail-lede">경도~중등도 알츠하이머병을 대상으로 한 CDISC 공개 파일럿 시험 데이터로, 임상시험 데이터가 점검되고 요약되고 분석되는 흐름을 따라가 봤습니다.</p>
+        <dl class="detail-facts">
+          <div><dt class="kicker">기간</dt><dd>2026.11</dd></div>
+          <div><dt class="kicker">도구</dt><dd>SAS OnDemand for Academics (SAS Studio)</dd></div>
+          <div><dt class="kicker">데이터</dt><dd>SDTM DM, VS, AE · ADaM ADQSADAS</dd></div>
+          <div><dt class="kicker">코드</dt><dd><a href="https://github.com/l37837506-bot/cdisc-pilot-sas-analysis" target="_blank" rel="noopener">GitHub 저장소 <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s01-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s01-h"><span class="sec-num">01</span> <span class="sec-label">배경</span></h2>
+          <p class="sec-sub">왜 공개 파일럿 데이터인가</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>수집된 임상시험 데이터가 어떻게 점검되고 요약되고 분석되는지 단계별로 따라가 보고 싶었습니다. 실제 임상 데이터는 접근할 수 없어서 CDISCPILOT01을 사용했습니다. CDISC가 SDTM·ADaM 표준을 시험하기 위해 만든 사례 데이터로, 지금은 표준 교육과 프로그래밍 실습에 널리 쓰입니다.</p>
+          </div>
+          <table class="results">
+            <caption class="sr-only">CDISCPILOT01 시험 개요</caption>
+            <tbody>
+              <tr><th scope="row">설계</th><td>2상, 무작위배정, 다기관, 이중눈가림, 위약대조, 평행군</td></tr>
+              <tr><th scope="row">투약군</th><td>위약 · 자노멜린 패치 저용량(54 mg) · 고용량(81 mg)</td></tr>
+              <tr><th scope="row">대상자</th><td>무작위배정 254명 (86 / 84 / 84)</td></tr>
+              <tr><th scope="row">유효성</th><td>24주 ADAS-Cog(11) 변화량, CIBIC+</td></tr>
+              <tr><th scope="row">출처</th><td>PHUSE의 <a href="https://github.com/phuse-org/phuse-scripts" target="_blank" rel="noopener">phuse-scripts</a> 사본을 PROC HTTP로 SAS에 내려받음</td></tr>
+            </tbody>
+          </table>
+          <figure class="code-window">
+            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>workflow — CDISCPILOT01</figcaption>
+<pre><code><span class="c">/* One SAS program, run top to bottom */</span>
+<span class="k">0</span>  data prep        <span class="s">PROC HTTP</span>
+<span class="k">1</span>  validation       <span class="s">DATA step · 5 rules → check list (.xlsx)</span>
+<span class="k">2</span>  demographics     <span class="s">PROC MEANS · PROC FREQ</span>
+<span class="k">3</span>  efficacy         <span class="s">PROC GLM (ANCOVA)</span></code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s02-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s02-h"><span class="sec-num">02</span> <span class="sec-label">데이터 검증</span></h2>
+          <p class="sec-sub">규칙 5개, 확인할 레코드 63건</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>데이터 관리팀이 수행하는 점검을 작게 재현했습니다. 규칙에 걸린 레코드는 엑셀 확인 목록으로 모았고, 규칙마다 행을 따로 기록해 두 규칙에 동시에 걸린 레코드도 빠지지 않게 했습니다.</p>
+          </div>
+          <table class="results">
+            <caption class="sr-only">검증 규칙과 검출 레코드</caption>
+            <thead>
+              <tr><th scope="col">규칙</th><th scope="col">도메인</th><th scope="col" class="num">건수</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>나이 50세 미만 또는 100세 초과</td><td>DM</td><td class="num">0</td></tr>
+              <tr><td>수축기 혈압 60 미만 또는 250 초과</td><td>VS</td><td class="num">0</td></tr>
+              <tr><td>이상반응 시작일에 연·월 또는 연도만 있음</td><td>AE</td><td class="num">26</td></tr>
+              <tr><td>사망·입원 등은 Y인데 중대한 이상반응(AESER)은 Y가 아님</td><td>AE</td><td class="num">33</td></tr>
+              <tr><td>인과관계(AEREL) 누락</td><td>AE</td><td class="num">4</td></tr>
+              <tr><td><strong>합계</strong></td><td></td><td class="num">63</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>돌연사 1건은 사망이 Y인데 중대성은 N이었고, 중대성 불일치 33건 중 26건은 입원만 표시된 경우였습니다. SDTM에서는 부분 날짜가 허용되므로, 이 레코드들은 오류가 아니라 확인이 필요한 레코드로 처리했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s03-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s03-h"><span class="sec-num">03</span> <span class="sec-label">인구학적 특성</span></h2>
+          <p class="sec-sub">투약군별 무작위배정 대상자 254명</p>
+        </header>
+
+        <div class="sec-body">
+          <table class="results">
+            <caption class="sr-only">투약군별 주요 인구학적 특성</caption>
+            <thead>
+              <tr><th scope="col"></th><th scope="col" class="num">위약 (86)</th><th scope="col" class="num">저용량 (84)</th><th scope="col" class="num">고용량 (84)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>나이, 평균 (SD)</td><td class="num">75.2 (8.6)</td><td class="num">75.7 (8.3)</td><td class="num">74.4 (7.9)</td></tr>
+              <tr><td>80세 초과, n (%)</td><td class="num">30 (34.9)</td><td class="num">29 (34.5)</td><td class="num">18 (21.4)</td></tr>
+              <tr><td>여성, n (%)</td><td class="num">53 (61.6)</td><td class="num">50 (59.5)</td><td class="num">40 (47.6)</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>평균 나이는 투약군 간에 비슷했습니다. 고용량군은 다른 두 군보다 남성이 많고 80세 초과 대상자가 적었습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s04-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s04-h"><span class="sec-num">04</span> <span class="sec-label">유효성</span></h2>
+          <p class="sec-sub">24주 ADAS-Cog(11) 변화량</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>ADAS-Cog 점수는 높을수록 인지 기능이 나쁘다는 뜻입니다. 투약군 간 기저치가 달랐기 때문에(위약·저용량 약 24점, 고용량 21.3점), 24주 기록이 있는 유효성 분석군 234명을 대상으로 기저치를 보정한 ANCOVA로 변화량을 비교했습니다.</p>
+          </div>
+          <figure class="code-window">
+            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>ancova.sas</figcaption>
+<pre><code><span class="k">proc glm</span> data=wk24;
+  <span class="k">class</span> trtpn;
+  <span class="k">model</span> chg = trtpn base;                          <span class="c">/* change = arm + baseline */</span>
+  <span class="k">lsmeans</span> trtpn / pdiff=control(<span class="s">'0'</span>) cl adjust=t;  <span class="c">/* each dose vs placebo */</span>
+<span class="k">run</span>;</code></pre>
+          </figure>
+          <table class="results">
+            <caption class="sr-only">투약군별 ANCOVA 결과</caption>
+            <thead>
+              <tr><th scope="col">투약군</th><th scope="col" class="num">n</th><th scope="col" class="num">보정 평균</th><th scope="col" class="num">위약 대비 (95% CI)</th><th scope="col" class="num">p</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>위약</td><td class="num">79</td><td class="num">2.56</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>저용량</td><td class="num">81</td><td class="num">2.02</td><td class="num">−0.54 (−2.19, 1.10)</td><td class="num">0.5151</td></tr>
+              <tr><td>고용량</td><td class="num">74</td><td class="num">1.43</td><td class="num">−1.13 (−2.82, 0.56)</td><td class="num">0.1902</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>세 군 모두 24주 동안 점수가 올라 인지 기능이 나빠졌고, 용량이 높을수록 상승 폭이 작았습니다. 하지만 두 용량 모두 위약과 유의한 차이는 없었습니다(전체 투약 효과 <span class="nowrap">p = 0.4232</span>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s05-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s05-h"><span class="sec-num">05</span> <span class="sec-label">배운 점</span></h2>
+          <p class="sec-sub">배운 것과 아쉬운 것</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>두 가지가 기억에 남습니다. 틀린 값과 확인이 필요한 값은 다르다는 것, 그리고 투약군의 기저치가 다를 때는 기저치를 보정한 ANCOVA가 더 공정한 비교라는 것입니다. SAS에서는 WHERE로 분석군을 고르고, OUTPUT으로 조건에 맞는 레코드를 남기고, SET으로 결과를 쌓는 데 익숙해졌습니다.</p>
+            <p>한계도 분명합니다. 공개 예제 데이터라 쿼리 발행과 답변 과정이 없었고, 규칙 5개는 실제 검증 계획보다 훨씬 적습니다. 모델에 기저치만 넣어 공식 분석과 수치가 다를 수 있고, 두 용량 비교에 다중성 보정을 하지 않았습니다. 다음에는 SDTM에서 ADSL을 직접 만들고 이상반응 요약표를 작성해 보고 싶습니다.</p>
+          </div>
+          <p class="tags"><span>SAS</span><span>CDISC SDTM · ADaM</span><span>데이터 검증</span><span>ANCOVA</span><span>임상시험</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided detail-more" aria-label="다른 프로젝트">
+      <div class="container detail-pager">
+        <a class="card pager-link" href="../index.html#projects">
+          <span class="kicker">돌아가기</span>
+          <span class="pager-title"><span aria-hidden="true">←</span> 전체 프로젝트</span>
+        </a>
+        <a class="card pager-link pager-next" href="medibot-dashboard.html">
+          <span class="kicker">다음 프로젝트 · 02</span>
+          <span class="pager-title">메디봇 운영 대시보드 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer band-soft">
+    <div class="container footer-inner">
+      <p>© 2026 Chaehyeon Lee</p>
+      <p>AI·로봇 교육 · 바이오·헬스케어 데이터</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="맨 위로"><span aria-hidden="true">↑</span></a>
+</body>
+</html>

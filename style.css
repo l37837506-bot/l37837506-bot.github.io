@@ -60,7 +60,17 @@ a:hover { color: var(--accent-dark); }
   outline-offset: 2px;
 }
 
-[lang="ko"] { font-family: "Noto Sans KR", var(--sans); }
+html[lang="en"] [lang="ko"] { font-family: "Noto Sans KR", var(--sans); }
+
+/* Korean pages (/ko/): Pretendard, keep words whole when wrapping */
+html[lang="ko"] {
+  --sans: "Pretendard Variable", Pretendard, "Inter", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, "Pretendard Variable", Pretendard, monospace;
+}
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+html[lang="ko"] .kicker { letter-spacing: 0.08em; }
+html[lang="ko"] .hero-title { line-height: 1.04; letter-spacing: -0.045em; }
+html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
 
 /* ---------- Utilities ---------- */
 
@@ -249,6 +259,36 @@ a:hover { color: var(--accent-dark); }
 .nav-links a:hover,
 .nav-links a.is-active { color: var(--accent); }
 
+/* Right side of the nav: KO · EN switch + LinkedIn */
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+}
+.lang-switch a {
+  position: relative;
+  padding: 8px 1px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+.lang-switch a:hover { color: var(--accent); }
+.lang-switch a[aria-current="page"] { color: var(--ink); }
+.lang-switch a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.lang-sep { color: var(--line-strong); }
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -376,7 +416,7 @@ a:hover { color: var(--accent-dark); }
 
 .about-caption { display: grid; gap: 2px; margin-top: 18px; }
 .about-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-.about-name [lang="ko"] { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.about-name > span { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .about-role { font-size: 15px; color: var(--text); }
 
 /* School rows under the portrait: cap icon + one line each. */

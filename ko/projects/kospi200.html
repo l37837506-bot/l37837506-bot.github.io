@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOSPI 200 주가 방향성 예측 — 이채현</title>
+  <meta name="description" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 고려대학교 세종캠퍼스 빅페스타 프로젝트 경진대회 3위 (2024).">
+  <meta name="theme-color" content="#F2F4F8">
+  <link rel="canonical" href="https://l37837506-bot.github.io/ko/projects/kospi200.html">
+  <link rel="alternate" hreflang="en" href="https://l37837506-bot.github.io/projects/kospi200.html">
+  <link rel="alternate" hreflang="ko" href="https://l37837506-bot.github.io/ko/projects/kospi200.html">
+  <link rel="alternate" hreflang="x-default" href="https://l37837506-bot.github.io/projects/kospi200.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://l37837506-bot.github.io/ko/projects/kospi200.html">
+  <meta property="og:title" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 이채현">
+  <meta property="og:description" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 고려대학교 세종캠퍼스 빅페스타 프로젝트 경진대회 3위 (2024).">
+  <meta property="og:image" content="https://l37837506-bot.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    // Hide the hero only while the intro animation is about to run (script.js); never leave it hidden.
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('js-anim');
+      setTimeout(function () { document.documentElement.classList.remove('js-anim'); }, 3000);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous" defer></script>
+  <script src="../../script.js" defer></script>
+</head>
+<body id="top" class="detail-page">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html" aria-label="이채현, 포트폴리오 홈">CL</a>
+      <nav aria-label="포트폴리오 섹션">
+        <ul class="nav-links">
+          <li><a href="../index.html#about">소개</a></li>
+          <li><a href="../index.html#highlights">하이라이트</a></li>
+          <li><a href="../index.html#career">경력</a></li>
+          <li><a href="../index.html#projects" class="is-active">프로젝트</a></li>
+          <li><a href="../index.html#education">학력</a></li>
+          <li><a href="../index.html#experience">대외활동</a></li>
+          <li><a href="../index.html#skills">기술</a></li>
+          <li><a href="../index.html#contact">연락처</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="언어">
+          <a href="kospi200.html" lang="ko" hreflang="ko" aria-current="page">KO</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <a href="../../projects/kospi200.html" lang="en" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/chaehyeon-lee123" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="detail-hero band-soft">
+      <div class="container">
+        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>
+        <p class="kicker accent">프로젝트 03 · 2024 · 고려대학교 세종캠퍼스</p>
+        <h1 class="detail-title"><span class="detail-title-text">앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측</span></h1>
+        <p class="detail-lede">2000~2023년 KOSPI 200 시장 데이터에 머신러닝을 적용해 앙상블 모델 4종과 CNN·LSTM을 비교했습니다. 고려대학교 세종캠퍼스 빅데이터사이언스학부 빅페스타 프로젝트 경진대회에서 3위를 받았습니다.</p>
+        <dl class="detail-facts">
+          <div><dt class="kicker">기간</dt><dd>2024.03 – 2024.06</dd></div>
+          <div><dt class="kicker">팀</dt><dd>팀원 1명과 함께</dd></div>
+          <div><dt class="kicker">수상</dt><dd>빅페스타 프로젝트 경진대회 3위 · 2024.12</dd></div>
+          <div><dt class="kicker">결과물</dt><dd>연구 포스터</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s01-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s01-h"><span class="sec-num">01</span> <span class="sec-label">배경</span></h2>
+          <p class="sec-sub">수업 과제에서 경진대회까지</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>통계와 머신러닝 수업에서 실제 데이터에 앙상블 머신러닝 모델을 적용하는 과제로 시작한 프로젝트입니다. 팀원과 함께 KOSPI 200 시장의 방향성을 분석하기로 했고, 수업 과제에 딥러닝 모델을 더해 프로젝트를 확장한 뒤 학과 경진대회에 출품했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s02-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s02-h"><span class="sec-num">02</span> <span class="sec-label">접근 방법</span></h2>
+          <p class="sec-sub">피처와 모델</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>2000~2023년 KOSPI 200 과거 시장 데이터를 분석하고, 시장 방향성 예측을 위해 수익률·변동성 기반 피처를 만들었습니다. 앙상블 쪽에서는 랜덤 포레스트, LightGBM, XGBoost, CatBoost를 만들고 GridSearchCV로 하이퍼파라미터를 튜닝해 평가했습니다. 딥러닝 쪽에서는 금융 데이터의 공간적·시간적 패턴을 잡기 위해 CNN과 LSTM을 구현했습니다.</p>
+          </div>
+          <figure class="code-window">
+            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>setup — KOSPI 200</figcaption>
+<pre><code><span class="c"># KOSPI 200 market direction · Mar–Jun 2024</span>
+<span class="k">data</span>     = <span class="s">"KOSPI 200, 2000–2023"</span>
+<span class="k">features</span> = [<span class="s">"returns"</span>, <span class="s">"volatility"</span>]
+<span class="k">ensemble</span> = [<span class="s">"RandomForest"</span>, <span class="s">"LightGBM"</span>, <span class="s">"XGBoost"</span>, <span class="s">"CatBoost"</span>]
+<span class="k">tuning</span>   = <span class="s">"GridSearchCV"</span>
+<span class="k">deep</span>     = [<span class="s">"CNN"</span>, <span class="s">"LSTM"</span>]
+<span class="k">metrics</span>  = [<span class="s">"MAE"</span>, <span class="s">"MSE"</span>, <span class="s">"cumulative returns"</span>]</code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s03-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s03-h"><span class="sec-num">03</span> <span class="sec-label">결과</span></h2>
+          <p class="sec-sub">MAE, MSE, 누적 수익률</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>MAE, MSE, 누적 수익률로 모델 성능을 비교했습니다. 앙상블 모델 중에서는 랜덤 포레스트가 가장 좋았고, 딥러닝 모델 중에서는 CNN이 LSTM보다 좋은 성능을 보였습니다.</p>
+          </div>
+          <table class="results">
+            <caption class="sr-only">모델 그룹별 최고 성능</caption>
+            <thead>
+              <tr><th scope="col">그룹</th><th scope="col">모델</th><th scope="col" class="num">MSE</th><th scope="col" class="num">MAE</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>앙상블</td><td>Random Forest</td><td class="num">0.005</td><td class="num">0.06</td></tr>
+              <tr><td>딥러닝</td><td>CNN</td><td class="num">0.0067</td><td class="num">0.069</td></tr>
+            </tbody>
+          </table>
+          <div class="detail-prose">
+            <p>방법론과 결과, 결론을 연구 포스터로 정리해 발표했고, 경진대회에서 3위를 받았습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided" aria-labelledby="s04-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s04-h"><span class="sec-num">04</span> <span class="sec-label">배운 점</span></h2>
+          <p class="sec-sub">이후로 이어진 것</p>
+        </header>
+
+        <div class="sec-body">
+          <div class="detail-prose">
+            <p>피처 엔지니어링, 모델 선택, 하이퍼파라미터 튜닝, 평가, 그리고 시각 자료와 글로 결과를 명확하게 전달하는 일까지 데이터 사이언스 전 과정을 직접 경험했습니다.</p>
+            <p>금융 데이터를 다뤘지만, 여기서 쓴 분석 기법은 지금 업무와 개인 공부로 이어 가고 있는 헬스케어 데이터 분석에 그대로 적용할 수 있습니다.</p>
+          </div>
+          <p class="tags"><span>머신러닝</span><span>딥러닝</span><span>데이터 분석</span><span>통계 분석</span><span>피처 엔지니어링</span><span>데이터 시각화</span><span>Python</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided detail-more" aria-label="다른 프로젝트">
+      <div class="container detail-pager">
+        <a class="card pager-link" href="../index.html#projects">
+          <span class="kicker">돌아가기</span>
+          <span class="pager-title"><span aria-hidden="true">←</span> 전체 프로젝트</span>
+        </a>
+        <a class="card pager-link pager-next" href="cdisc-sas.html">
+          <span class="kicker">다음 프로젝트 · 01</span>
+          <span class="pager-title">CDISC 파일럿 임상시험 데이터 SAS 분석 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer band-soft">
+    <div class="container footer-inner">
+      <p>© 2026 Chaehyeon Lee</p>
+      <p>AI·로봇 교육 · 바이오·헬스케어 데이터</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="맨 위로"><span aria-hidden="true">↑</span></a>
+</body>
+</html>
