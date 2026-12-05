@@ -1418,8 +1418,9 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
     position: fixed;
     z-index: 20;
     top: calc(var(--nav-h) + 40px);
-    right: max(24px, calc((100vw - var(--max)) / 2 - 216px));
-    width: 184px;
+    right: 28px;
+    width: max-content;
+    max-width: 200px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
