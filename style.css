@@ -1075,6 +1075,7 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 .stat-strip > li { padding: 18px 20px; background: var(--bg); }
 .stat-value {
   display: block;
+  white-space: nowrap;
   font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
@@ -1306,6 +1307,89 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 
 .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
+/* ---------- Model results table, poster ---------- */
+
+.model-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.model-table th,
+.model-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.model-table thead th {
+  font: 500 11.5px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg-soft);
+}
+.model-table tbody th { font-weight: 600; color: var(--ink); }
+.model-table td { color: var(--muted); }
+.model-table .num { font: 500 13.5px var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--text); }
+.model-table tr.best th,
+.model-table tr.best .num { color: var(--accent-dark); }
+.result .case-figure { margin: 20px 0 0 calc(3em + 16px); }
+.poster-figure { max-width: 520px; }
+
+/* ---------- On-page contents (detail pages; built by script.js) ---------- */
+
+.toc-title {
+  margin-bottom: 10px;
+  font: 500 11.5px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.toc-num { font: 500 12px/1.6 var(--mono); }
+.toc-rail { display: none; }
+.toc-rail ol { border-left: 1px solid var(--line); }
+.toc-rail a {
+  display: flex;
+  gap: 10px;
+  margin-left: -1px;
+  padding: 7px 0 7px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc-rail a:hover { color: var(--ink); }
+.toc-rail a[aria-current] { font-weight: 600; color: var(--accent); border-left-color: var(--accent); }
+.toc-inline { margin-top: 32px; }
+.toc-inline ol { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-inline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.toc-inline a:hover { color: var(--ink); border-color: var(--line-strong); }
+.toc-inline .toc-num { color: var(--accent); }
+@media (min-width: 1280px) {
+  /* Reserve a right-hand column for the contents rail */
+  .has-toc .sec-layout { padding-right: calc(var(--gutter) + 216px); }
+  .has-toc .data-strip > li { padding: 16px 14px; }
+  .has-toc .data-strip .stat-value { font-size: 24px; }
+  .has-toc .toc-inline { display: none; }
+  .toc-rail {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    top: calc(var(--nav-h) + 40px);
+    right: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    width: 184px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .toc-rail.is-visible { opacity: 1; visibility: visible; transform: none; }
+}
+
 /* Row-header tables (study facts) */
 .results th[scope="row"] {
   width: 9em;
@@ -1441,6 +1525,7 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
   .result-head { grid-template-columns: minmax(0, 1fr); }
   .result-num { line-height: 1.4; }
   .result .chart-card { margin-left: 0; }
+  .result .case-figure { margin-left: 0; }
   .test-table { border-top: 1px solid var(--line); }
   .test-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .test-table, .test-table tbody { display: block; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KOSPI 200 주가 방향성 예측 — 이채현</title>
-  <meta name="description" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 고려대학교 세종캠퍼스 빅페스타 프로젝트 경진대회 3위 (2024).">
+  <meta name="description" content="2000–2023년 KOSPI 200 데이터로 다음 날 방향을 예측하고 앙상블 모델 4개와 CNN·LSTM을 비교했습니다. 랜덤 포레스트가 오차가 가장 작고 2023년 누적수익률도 가장 높았습니다. 빅페스타 2024 3위.">
   <meta name="theme-color" content="#F2F4F8">
   <link rel="canonical" href="https://l37837506-bot.github.io/ko/projects/kospi200.html">
   <link rel="alternate" hreflang="en" href="https://l37837506-bot.github.io/projects/kospi200.html">
@@ -14,10 +14,10 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://l37837506-bot.github.io/ko/projects/kospi200.html">
-  <meta property="og:title" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 이채현">
-  <meta property="og:description" content="앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측 — 고려대학교 세종캠퍼스 빅페스타 프로젝트 경진대회 3위 (2024).">
-  <meta property="og:image" content="https://l37837506-bot.github.io/assets/profile.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="앙상블·CNN 기반 KOSPI 200 주가 방향성 예측 — 이채현">
+  <meta property="og:description" content="2000–2023년 KOSPI 200 데이터로 다음 날 방향을 예측하고 앙상블 모델 4개와 CNN·LSTM을 비교했습니다. 랜덤 포레스트가 오차가 가장 작고 2023년 누적수익률도 가장 높았습니다. 빅페스타 2024 3위.">
+  <meta property="og:image" content="https://l37837506-bot.github.io/assets/kospi/poster-top.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,9 +47,9 @@
       <nav aria-label="포트폴리오 섹션">
         <ul class="nav-links">
           <li><a href="../index.html#about">소개</a></li>
-          <li><a href="../index.html#highlights">하이라이트</a></li>
+          <li><a href="../index.html#highlights" class="is-active">하이라이트</a></li>
           <li><a href="../index.html#career">경력</a></li>
-          <li><a href="../index.html#projects" class="is-active">프로젝트</a></li>
+          <li><a href="../index.html#projects">프로젝트</a></li>
           <li><a href="../index.html#education">학력</a></li>
           <li><a href="../index.html#experience">대외활동</a></li>
           <li><a href="../index.html#skills">기술</a></li>
@@ -71,16 +71,16 @@
 
     <section class="detail-hero band-soft">
       <div class="container">
-        <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> 전체 프로젝트</a>
-        <p class="kicker accent">프로젝트 03 · 2024 · 고려대학교 세종캠퍼스</p>
-        <h1 class="detail-title"><span class="detail-title-text">앙상블 모델과 CNN을 활용한 KOSPI 200 주가 방향성 예측</span></h1>
-        <p class="detail-lede">2000~2023년 KOSPI 200 시장 데이터에 머신러닝을 적용해 앙상블 모델 4종과 CNN·LSTM을 비교했습니다. 고려대학교 세종캠퍼스 빅데이터사이언스학부 빅페스타 프로젝트 경진대회에서 3위를 받았습니다.</p>
-        <dl class="detail-facts">
-          <div><dt class="kicker">기간</dt><dd>2024.03 – 2024.06</dd></div>
-          <div><dt class="kicker">팀</dt><dd>팀원 1명과 함께</dd></div>
-          <div><dt class="kicker">수상</dt><dd>빅페스타 프로젝트 경진대회 3위 · 2024.12</dd></div>
-          <div><dt class="kicker">결과물</dt><dd>연구 포스터</dd></div>
-        </dl>
+        <a class="back-link" href="../index.html#highlights"><span aria-hidden="true">←</span> 전체 하이라이트</a>
+        <p class="kicker accent">하이라이트 04 · 고려대학교 세종캠퍼스 · 2024</p>
+        <h1 class="detail-title"><span class="detail-title-text">앙상블·CNN 기반 KOSPI 200 주가 방향성 예측</span></h1>
+        <ul class="case-chips" aria-label="비교한 모델"><li>Random Forest</li><li>LightGBM</li><li>CatBoost</li><li>XGBoost</li><li>CNN</li><li>LSTM</li></ul>
+        <p class="detail-lede">통계와 머신러닝 수업 프로젝트로, 24년 치 시장 데이터로 KOSPI 200의 다음 날 방향을 예측하고 앙상블 모델 4개와 딥러닝 모델 2개를 비교했습니다. 모델 6개 구현과 포스터 제작을 맡았고, 빅페스타 프로젝트 경진대회에서 3위를 했습니다.</p>
+        <p class="case-byline">이채현 · 신지은 · 고려대학교 세종캠퍼스 빅데이터사이언스학부 · 지도교수 김기환</p>
+        <ul class="stat-strip"><li><span class="stat-value">24<small>년</small></span><span class="stat-cap">KOSPI 200 데이터, 2000–2023</span></li><li><span class="stat-value">6<small>개</small></span><span class="stat-cap">비교한 모델</span></li><li><span class="stat-value">0.005</span><span class="stat-cap">최저 MSE, 랜덤 포레스트</span></li><li><span class="stat-value">~1.3<small>배</small></span><span class="stat-cap">랜덤 포레스트 누적수익률, 2023</span></li><li><span class="stat-value">3<small>위</small></span><span class="stat-cap">빅페스타 경진대회, 2024.12</span></li></ul>
+        <figure class="case-figure">
+          <img src="../../assets/kospi/poster-top.jpg" width="1600" height="1067" alt="연구 포스터 「Predicting KOSPI200 trends using ensemble models and CNN」의 윗부분. 초록, 서론, 누적수익률 그래프가 보입니다." fetchpriority="high">
+        </figure>
       </div>
     </section>
 
@@ -88,14 +88,34 @@
       <div class="container sec-layout">
         <header class="sec-head">
           <span class="sec-rule" aria-hidden="true"></span>
-          <h2 class="sec-title" id="s01-h"><span class="sec-num">01</span> <span class="sec-label">배경</span></h2>
-          <p class="sec-sub">수업 과제에서 경진대회까지</p>
+          <h2 class="sec-title" id="s01-h"><span class="sec-num">01</span> <span class="sec-label">개요</span></h2>
+          <p class="sec-sub">수업 프로젝트에서 경진대회까지</p>
         </header>
-
         <div class="sec-body">
           <div class="detail-prose">
-            <p>통계와 머신러닝 수업에서 실제 데이터에 앙상블 머신러닝 모델을 적용하는 과제로 시작한 프로젝트입니다. 팀원과 함께 KOSPI 200 시장의 방향성을 분석하기로 했고, 수업 과제에 딥러닝 모델을 더해 프로젝트를 확장한 뒤 학과 경진대회에 출품했습니다.</p>
+            <p>통계와 머신러닝 PBL 수업에서 실제 시장 데이터로 앙상블 모델을 다루는 프로젝트로 시작했습니다. 연말 학부 경진대회인 빅페스타를 위해 딥러닝 모델 2개를 더해 비교를 넓히고 연구 포스터로 정리했습니다.</p>
           </div>
+          <ol class="build-log">
+            <li><time>2024.03–06</time><p>수업 프로젝트: KOSPI 200 데이터, 수익률 기반 변수, 앙상블 모델 4개.</p></li><li class="milestone"><time>2024.12</time><p>빅페스타(빅데이터사이언스학부 경진대회)를 위해 CNN·LSTM 추가, 3위.</p></li>
+          </ol>
+          <h3 class="kicker block-h">역할 분담</h3>
+          <ul class="feature-grid cols-3">
+            <li class="card feature">
+              <span class="kicker accent">함께</span>
+              <h4 class="feature-title">데이터·변수 설계</h4>
+              <p>팀원과 함께 KOSPI 200 데이터를 모으고 수익률 기반 변수를 설계했습니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">담당</span>
+              <h4 class="feature-title">모델 6개 구현</h4>
+              <p>앙상블 모델 4개를 구현·튜닝하고, CNN과 LSTM을 만들었습니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">담당</span>
+              <h4 class="feature-title">포스터 제작</h4>
+              <p>포스터와 그림을 직접 만들었고, 빅페스타 발표는 팀원이 맡았습니다.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -104,84 +124,170 @@
       <div class="container sec-layout">
         <header class="sec-head">
           <span class="sec-rule" aria-hidden="true"></span>
-          <h2 class="sec-title" id="s02-h"><span class="sec-num">02</span> <span class="sec-label">접근 방법</span></h2>
-          <p class="sec-sub">피처와 모델</p>
+          <h2 class="sec-title" id="s02-h"><span class="sec-num">02</span> <span class="sec-label">데이터와 방법</span></h2>
+          <p class="sec-sub">변수, 모델, 평가</p>
         </header>
-
         <div class="sec-body">
-          <div class="detail-prose">
-            <p>2000~2023년 KOSPI 200 과거 시장 데이터를 분석하고, 시장 방향성 예측을 위해 수익률·변동성 기반 피처를 만들었습니다. 앙상블 쪽에서는 랜덤 포레스트, LightGBM, XGBoost, CatBoost를 만들고 GridSearchCV로 하이퍼파라미터를 튜닝해 평가했습니다. 딥러닝 쪽에서는 금융 데이터의 공간적·시간적 패턴을 잡기 위해 CNN과 LSTM을 구현했습니다.</p>
-          </div>
-          <figure class="code-window">
-            <figcaption class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>setup — KOSPI 200</figcaption>
-<pre><code><span class="c"># KOSPI 200 market direction · Mar–Jun 2024</span>
-<span class="k">data</span>     = <span class="s">"KOSPI 200, 2000–2023"</span>
-<span class="k">features</span> = [<span class="s">"returns"</span>, <span class="s">"volatility"</span>]
-<span class="k">ensemble</span> = [<span class="s">"RandomForest"</span>, <span class="s">"LightGBM"</span>, <span class="s">"XGBoost"</span>, <span class="s">"CatBoost"</span>]
-<span class="k">tuning</span>   = <span class="s">"GridSearchCV"</span>
-<span class="k">deep</span>     = [<span class="s">"CNN"</span>, <span class="s">"LSTM"</span>]
-<span class="k">metrics</span>  = [<span class="s">"MAE"</span>, <span class="s">"MSE"</span>, <span class="s">"cumulative returns"</span>]</code></pre>
-          </figure>
+          <ol class="flow flow-4">
+            <li class="card flow-step">
+              <span class="flow-num">01 · 데이터</span>
+              <h4 class="flow-title">KOSPI 200, 2000–2023</h4>
+              <p>24년에 걸친 KOSPI 200 가격 데이터.</p>
+            </li>
+            <li class="card flow-step">
+              <span class="flow-num">02 · 변수</span>
+              <h4 class="flow-title">수익률 기반 변수</h4>
+              <p>정해진 기간의 등락률과 변동성을 만들고, 학습 전에 정규화했습니다.</p>
+            </li>
+            <li class="card flow-step">
+              <span class="flow-num">03 · 모델</span>
+              <h4 class="flow-title">앙상블 4개, 딥러닝 2개</h4>
+              <p>앙상블 모델은 GridSearchCV로 튜닝하고, CNN·LSTM은 같은 데이터로 학습했습니다.</p>
+            </li>
+            <li class="card flow-step">
+              <span class="flow-num">04 · 평가</span>
+              <h4 class="flow-title">오차와 수익률</h4>
+              <p>테스트 데이터의 MSE·MAE와, 2023년 앙상블 모델 신호의 누적수익률을 비교했습니다.</p>
+            </li>
+          </ol>
+          <h3 class="kicker block-h">모델 6개</h3>
+          <ul class="feature-grid cols-3">
+            <li class="card feature">
+              <span class="kicker accent">앙상블</span>
+              <h4 class="feature-title">랜덤 포레스트</h4>
+              <p>의사결정나무 배깅: 재표본 데이터로 만든 여러 나무의 투표로 결정합니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">앙상블</span>
+              <h4 class="feature-title">LightGBM</h4>
+              <p>잎 단위로 나무를 키우는 그레이디언트 부스팅. 같은 잎 수에서 XGBoost보다 빠릅니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">앙상블</span>
+              <h4 class="feature-title">XGBoost</h4>
+              <p>규제를 더한 그레이디언트 부스팅으로, 작고 정형화된 데이터에 잘 맞습니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">앙상블</span>
+              <h4 class="feature-title">CatBoost</h4>
+              <p>단계마다 데이터 일부로만 잔차를 계산하는 부스팅입니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">딥러닝</span>
+              <h4 class="feature-title">CNN</h4>
+              <p>합성곱층 1개(필터 32, 커널 3), 맥스풀링, 64유닛 은닉층. 변수 사이의 국소 패턴을 잡습니다.</p>
+            </li>
+            <li class="card feature">
+              <span class="kicker accent">딥러닝</span>
+              <h4 class="feature-title">LSTM</h4>
+              <p>LSTM층 2개(64·32유닛). 순서를 따라 정보를 이어 가도록 만든 구조입니다.</p>
+            </li>
+          </ul>
+          <p class="table-note">딥러닝 학습: Adam 옵티마이저, MSE 손실, 50 에포크, 배치 크기 32.</p>
         </div>
       </div>
     </section>
 
-    <section class="section divided" aria-labelledby="s03-h">
+    <section class="section divided" id="results" aria-labelledby="s03-h">
       <div class="container sec-layout">
         <header class="sec-head">
           <span class="sec-rule" aria-hidden="true"></span>
           <h2 class="sec-title" id="s03-h"><span class="sec-num">03</span> <span class="sec-label">결과</span></h2>
-          <p class="sec-sub">MAE, MSE, 누적 수익률</p>
+          <p class="sec-sub">오차, 그리고 수익률</p>
         </header>
-
         <div class="sec-body">
-          <div class="detail-prose">
-            <p>MAE, MSE, 누적 수익률로 모델 성능을 비교했습니다. 앙상블 모델 중에서는 랜덤 포레스트가 가장 좋았고, 딥러닝 모델 중에서는 CNN이 LSTM보다 좋은 성능을 보였습니다.</p>
-          </div>
-          <table class="results">
-            <caption class="sr-only">모델 그룹별 최고 성능</caption>
-            <thead>
-              <tr><th scope="col">그룹</th><th scope="col">모델</th><th scope="col" class="num">MSE</th><th scope="col" class="num">MAE</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>앙상블</td><td>Random Forest</td><td class="num">0.005</td><td class="num">0.06</td></tr>
-              <tr><td>딥러닝</td><td>CNN</td><td class="num">0.0067</td><td class="num">0.069</td></tr>
-            </tbody>
+          <article class="result">
+            <div class="result-head">
+              <span class="result-num">R1</span>
+              <div>
+                <h4 class="result-title">랜덤 포레스트의 오차가 가장 작았다</h4>
+                <p>앙상블 모델 중 랜덤 포레스트가 두 지표 모두에서 가장 좋았고(MSE 0.005, MAE 0.06), LightGBM·CatBoost·XGBoost가 뒤를 이었습니다. CNN은 앙상블 모델에 근접했고, LSTM은 가장 뒤처졌습니다.</p>
+              </div>
+            </div>
+            <figure class="card chart-card">
+              <figcaption class="chart-head"><span class="chart-title">모델별 MAE</span><span class="chart-sub">테스트 데이터 · 낮을수록 좋음</span></figcaption>
+              <svg viewBox="0 0 380 276" role="img" aria-labelledby="mae-desc">
+              <desc id="mae-desc">MAE: 랜덤 포레스트 0.06, LightGBM 0.07, CatBoost 0.075, XGBoost 0.08, CNN 0.069, LSTM 0.195. 앙상블 중에서는 랜덤 포레스트, 딥러닝 중에서는 CNN이 가장 낮습니다.</desc>
+              <g class="grid"><line x1="112.0" x2="112.0" y1="14" y2="248"/><line x1="220.0" x2="220.0" y1="14" y2="248"/><line x1="328.0" x2="328.0" y1="14" y2="248"/></g><g class="note"><text x="112.0" y="268" text-anchor="middle">0</text><text x="220.0" y="268" text-anchor="middle">0.1</text><text x="328.0" y="268" text-anchor="middle">0.2</text></g>
+              <text class="note" x="0" y="12">앙상블</text><text class="cat" x="0" y="37">Random Forest</text><g class="bar"><title>Random Forest: MAE 0.06</title><rect x="112" y="20" width="64.8" height="24" rx="4"/></g><text class="val" x="184.8" y="37">0.06</text><text class="cat" x="0" y="69">LightGBM</text><g class="bar muted"><title>LightGBM: MAE 0.07</title><rect x="112" y="52" width="75.6" height="24" rx="4"/></g><text class="val" x="195.6" y="69">0.07</text><text class="cat" x="0" y="101">CatBoost</text><g class="bar muted"><title>CatBoost: MAE 0.075</title><rect x="112" y="84" width="81.0" height="24" rx="4"/></g><text class="val" x="201.0" y="101">0.075</text><text class="cat" x="0" y="133">XGBoost</text><g class="bar muted"><title>XGBoost: MAE 0.08</title><rect x="112" y="116" width="86.4" height="24" rx="4"/></g><text class="val" x="206.4" y="133">0.08</text><text class="note" x="0" y="170">딥러닝</text><text class="cat" x="0" y="195">CNN</text><g class="bar"><title>CNN: MAE 0.069</title><rect x="112" y="178" width="74.5" height="24" rx="4"/></g><text class="val" x="194.5" y="195">0.069</text><text class="cat" x="0" y="227">LSTM</text><g class="bar muted"><title>LSTM: MAE 0.195</title><rect x="112" y="210" width="210.6" height="24" rx="4"/></g><text class="val" x="330.6" y="227">0.195</text>
+            </svg>
+            <table class="sr-only"><caption>모델별 MAE</caption><thead><tr><th scope="col">모델</th><th scope="col">구분</th><th scope="col">MSE</th><th scope="col">MAE</th></tr></thead><tbody><tr><td>Random Forest</td><td>앙상블</td><td>0.005</td><td>0.06</td></tr><tr><td>LightGBM</td><td>앙상블</td><td>0.006</td><td>0.07</td></tr><tr><td>CatBoost</td><td>앙상블</td><td>0.0065</td><td>0.075</td></tr><tr><td>XGBoost</td><td>앙상블</td><td>0.007</td><td>0.08</td></tr><tr><td>CNN</td><td>딥러닝</td><td>0.0067</td><td>0.069</td></tr><tr><td>LSTM</td><td>딥러닝</td><td>0.0674</td><td>0.195</td></tr></tbody></table>
+            </figure>
+          </article>
+          <table class="model-table">
+            <caption class="sr-only">모델별 테스트 데이터 MSE·MAE</caption>
+            <thead><tr><th scope="col">모델</th><th scope="col">구분</th><th scope="col" class="num">MSE</th><th scope="col" class="num">MAE</th></tr></thead>
+            <tbody><tr class="best"><th scope="row">Random Forest</th><td>앙상블</td><td class="num">0.005</td><td class="num">0.06</td></tr><tr><th scope="row">LightGBM</th><td>앙상블</td><td class="num">0.006</td><td class="num">0.07</td></tr><tr><th scope="row">CatBoost</th><td>앙상블</td><td class="num">0.0065</td><td class="num">0.075</td></tr><tr><th scope="row">XGBoost</th><td>앙상블</td><td class="num">0.007</td><td class="num">0.08</td></tr><tr class="best"><th scope="row">CNN</th><td>딥러닝</td><td class="num">0.0067</td><td class="num">0.069</td></tr><tr><th scope="row">LSTM</th><td>딥러닝</td><td class="num">0.0674</td><td class="num">0.195</td></tr></tbody>
           </table>
-          <div class="detail-prose">
-            <p>방법론과 결과, 결론을 연구 포스터로 정리해 발표했고, 경진대회에서 3위를 받았습니다.</p>
-          </div>
+          <p class="table-note">포스터의 결과 표와 그림 2는 MSE와 MAE 표기가 서로 바뀌어 있습니다. 여기의 값은 노트북 실행 결과와 포스터 본문을 따랐습니다.</p>
+          <article class="result">
+            <div class="result-head">
+              <span class="result-num">R2</span>
+              <div>
+                <h4 class="result-title">신호대로 매매한 수익률도 가장 높았다</h4>
+                <p>2023년 동안 앙상블 모델별 예측대로 매매했을 때, 랜덤 포레스트가 시작 대비 약 1.3배로 가장 높게 마쳤습니다. LightGBM, XGBoost, CatBoost는 약 1.1–1.15배에서 끝났습니다.</p>
+              </div>
+            </div>
+            <figure class="case-figure result-figure">
+              <img src="../../assets/kospi/fig1.jpg" width="1400" height="742" alt="2023년 LightGBM, XGBoost, 랜덤 포레스트, CatBoost의 누적수익률 선 그래프. 랜덤 포레스트가 줄곧 가장 높고 1.30 근처에서 끝납니다." loading="lazy">
+              <figcaption>포스터 그림 1: 앙상블 모델의 2023년 누적수익률.</figcaption>
+            </figure>
+          </article>
+          <article class="result">
+            <div class="result-head">
+              <span class="result-num">R3</span>
+              <div>
+                <h4 class="result-title">CNN이 LSTM을 크게 앞섰다</h4>
+                <p>CNN의 MSE(0.0067)는 LSTM(0.0674)의 약 10분의 1, MAE(0.069)는 약 3분의 1이었습니다. LSTM은 이 데이터에서 학습에 어려움을 보였습니다.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section divided" aria-labelledby="s04-h">
+    <section class="section divided" id="poster" aria-labelledby="s04-h">
       <div class="container sec-layout">
         <header class="sec-head">
           <span class="sec-rule" aria-hidden="true"></span>
-          <h2 class="sec-title" id="s04-h"><span class="sec-num">04</span> <span class="sec-label">배운 점</span></h2>
-          <p class="sec-sub">이후로 이어진 것</p>
+          <h2 class="sec-title" id="s04-h"><span class="sec-num">04</span> <span class="sec-label">포스터</span></h2>
+          <p class="sec-sub">빅페스타 2024 3위</p>
         </header>
-
         <div class="sec-body">
           <div class="detail-prose">
-            <p>피처 엔지니어링, 모델 선택, 하이퍼파라미터 튜닝, 평가, 그리고 시각 자료와 글로 결과를 명확하게 전달하는 일까지 데이터 사이언스 전 과정을 직접 경험했습니다.</p>
-            <p>금융 데이터를 다뤘지만, 여기서 쓴 분석 기법은 지금 업무와 개인 공부로 이어 가고 있는 헬스케어 데이터 분석에 그대로 적용할 수 있습니다.</p>
+            <p>초록, 서론, 방법, 결과, 결론, 참고문헌으로 이어지는 연구 포스터 형식에 맞춰 모델별 도식과 결과 그림 2개를 배치했습니다. 빅데이터사이언스학부 프로젝트 경진대회인 빅페스타에서 3위를 했습니다.</p>
           </div>
-          <p class="tags"><span>머신러닝</span><span>딥러닝</span><span>데이터 분석</span><span>통계 분석</span><span>피처 엔지니어링</span><span>데이터 시각화</span><span>Python</span></p>
+          <figure class="case-figure poster-figure">
+            <a href="../../assets/kospi/KOSPI200-poster.pdf" target="_blank" rel="noopener"><img src="../../assets/kospi/poster.jpg" width="1400" height="1982" alt="연구 포스터 전체: Predicting KOSPI200 trends using ensemble models and CNN, 고려대학교 세종캠퍼스." loading="lazy"></a>
+          </figure>
+          <p class="link-row"><a class="btn btn-outline" href="../../assets/kospi/KOSPI200-poster.pdf" target="_blank" rel="noopener">포스터 PDF <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </section>
 
-    <section class="section divided detail-more" aria-label="다른 프로젝트">
+    <section class="section divided" aria-labelledby="s05-h">
+      <div class="container sec-layout">
+        <header class="sec-head">
+          <span class="sec-rule" aria-hidden="true"></span>
+          <h2 class="sec-title" id="s05-h"><span class="sec-num">05</span> <span class="sec-label">한계와 다음 단계</span></h2>
+          <p class="sec-sub">지금 다시 한다면</p>
+        </header>
+        <div class="sec-body">
+          <ul class="note-list"><li><b>시간 순서를 지킨 검증.</b> 딥러닝 노트북은 학습·테스트 데이터를 무작위로 나눴습니다. 시장 데이터는 시간 순서를 유지하는 분할이나 롤링(walk-forward) 검증이 더 엄격한 평가입니다.</li><li><b>정규화된 오차.</b> MSE·MAE는 정규화한 값으로 계산해, 지수 포인트 단위의 오차가 아니라 모델 간 순위를 보여 줍니다.</li><li><b>하이브리드 모델.</b> 포스터에서 제시한 다음 단계로, 앙상블과 딥러닝 모델을 결합해 정확도와 수익률을 함께 높이는 방법입니다.</li></ul>
+          <p class="tags"><span>머신러닝</span><span>딥러닝</span><span>Python</span><span>scikit-learn</span><span>TensorFlow / Keras</span><span>시계열</span><span>데이터 시각화</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section divided detail-more" aria-label="다른 하이라이트">
       <div class="container detail-pager">
-        <a class="card pager-link" href="../index.html#projects">
+        <a class="card pager-link" href="../index.html#highlights">
           <span class="kicker">돌아가기</span>
-          <span class="pager-title"><span aria-hidden="true">←</span> 전체 프로젝트</span>
+          <span class="pager-title"><span aria-hidden="true">←</span> 전체 하이라이트</span>
         </a>
-        <a class="card pager-link pager-next" href="cdisc-sas.html">
-          <span class="kicker">다음 프로젝트 · 01</span>
-          <span class="pager-title">CDISC 파일럿 임상시험 데이터 SAS 분석 <span aria-hidden="true">→</span></span>
+        <a class="card pager-link pager-next" href="medibot.html">
+          <span class="kicker">다음 하이라이트 · 01</span>
+          <span class="pager-title">메디봇 <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </section>

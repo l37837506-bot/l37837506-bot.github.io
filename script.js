@@ -22,6 +22,76 @@
   });
 })();
 
+// On-page contents for detail pages: a fixed rail on wide screens, chips under the hero otherwise.
+(function () {
+  var hero = document.querySelector('.detail-hero');
+  if (!hero) return;
+  var sections = Array.prototype.filter.call(document.querySelectorAll('main > section.section'), function (s) {
+    return !s.classList.contains('detail-more') && s.querySelector('.sec-title');
+  });
+  if (sections.length < 3) return;
+  var ko = document.documentElement.lang === 'ko';
+  var items = sections.map(function (s) {
+    var num = ((s.querySelector('.sec-num') || {}).textContent || '').trim();
+    var label = ((s.querySelector('.sec-label') || {}).textContent || '').trim();
+    if (!s.id) s.id = 'sec-' + num;
+    return { id: s.id, num: num, label: label, el: s };
+  });
+  function build(cls) {
+    var nav = document.createElement('nav');
+    nav.className = cls;
+    nav.setAttribute('aria-label', ko ? '목차' : 'On this page');
+    var title = document.createElement('p');
+    title.className = 'toc-title';
+    title.textContent = ko ? '목차' : 'On this page';
+    var ol = document.createElement('ol');
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      var n = document.createElement('span');
+      a.href = '#' + it.id;
+      n.className = 'toc-num';
+      n.textContent = it.num;
+      a.appendChild(n);
+      a.appendChild(document.createTextNode(it.label));
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    nav.appendChild(title);
+    nav.appendChild(ol);
+    return nav;
+  }
+  var rail = build('toc-rail');
+  var chips = build('toc-inline');
+  document.body.appendChild(rail);
+  (hero.querySelector('.container') || hero).appendChild(chips);
+  document.body.classList.add('has-toc');
+
+  var pager = document.querySelector('.detail-more');
+  var links = [rail.querySelectorAll('a'), chips.querySelectorAll('a')];
+  var queued = false;
+  function update() {
+    queued = false;
+    var vh = window.innerHeight;
+    var current = -1;
+    items.forEach(function (it, i) { if (it.el.getBoundingClientRect().top <= vh * 0.4) current = i; });
+    links.forEach(function (list) {
+      Array.prototype.forEach.call(list, function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+    // Show the rail once the hero has scrolled away; hide it only where it would overlap the pager cards.
+    var pastHero = hero.getBoundingClientRect().bottom < vh * 0.5;
+    var nearEnd = pager ? pager.getBoundingClientRect().top < rail.getBoundingClientRect().bottom + 48 : false;
+    rail.classList.toggle('is-visible', pastHero && !nearEnd);
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
+
 (function () {
   'use strict';
 
