@@ -213,7 +213,7 @@
   }
 
   function cards() {
-    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure, .result-head');
+    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure, .result-head, .slide-grid figure, .agenda > li');
     gsap.set(targets, { y: 48, autoAlpha: 0 });
     ScrollTrigger.batch(targets, {
       start: 'top 90%',
