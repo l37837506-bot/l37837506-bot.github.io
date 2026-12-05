@@ -116,9 +116,18 @@
     var nearEnd = pager ? pager.getBoundingClientRect().top < rail.getBoundingClientRect().bottom + 48 : false;
     rail.classList.toggle('is-visible', pastHero && !nearEnd);
   }
+  // Centre the rail in the space between the content column and the window edge.
+  var layout = document.querySelector('main .sec-layout');
+  function place() {
+    if (!layout || !rail.offsetWidth) return;
+    var edge = layout.getBoundingClientRect().right - parseFloat(getComputedStyle(layout).paddingRight);
+    var free = document.documentElement.clientWidth - edge;
+    rail.style.right = Math.max(16, Math.round((free - rail.offsetWidth) / 2)) + 'px';
+  }
   function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
   window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
+  window.addEventListener('resize', function () { place(); queue(); });
+  place();
   update();
 })();
 
