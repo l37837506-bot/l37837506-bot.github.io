@@ -1241,6 +1241,9 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 
 .photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .photo-pair img { aspect-ratio: 3 / 2; object-fit: cover; }
+/* Whole photos, side by side at the same height: columns follow each photo's shape (3:4 and ~1:1) */
+.photo-pair.app-shots { grid-template-columns: 0.75fr 1.03fr; align-items: start; }
+.photo-pair.app-shots img { aspect-ratio: auto; object-fit: initial; }
 
 .slide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
 .slide-grid img {
@@ -1430,6 +1433,7 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
   .feature-grid.cols-3,
   .photo-pair,
   .slide-grid { grid-template-columns: minmax(0, 1fr); }
+  .photo-pair.app-shots { grid-template-columns: minmax(0, 1fr); }
   .agenda > li { grid-template-columns: 2.6em minmax(0, 1fr); gap: 4px 12px; }
   .agenda > li p { grid-column: 2; }
   .build-log li { grid-template-columns: minmax(0, 1fr); gap: 0; }
