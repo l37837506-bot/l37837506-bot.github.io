@@ -102,8 +102,12 @@
     } else {
       tl.from(title, { y: 40, autoAlpha: 0 }, 0.2);
     }
-    tl.from('.detail-lede', { y: 20, autoAlpha: 0 }, 0.55)
-      .from('.detail-facts > div', { y: 16, autoAlpha: 0, stagger: 0.06 }, 0.7);
+    tl.from('.detail-lede', { y: 20, autoAlpha: 0 }, 0.55);
+    if ($('.detail-facts')) tl.from($$('.detail-facts > div'), { y: 16, autoAlpha: 0, stagger: 0.06 }, 0.7);
+    if ($('.case-chips')) tl.from($$('.case-chips li'), { y: 10, autoAlpha: 0, stagger: 0.06 }, 0.45);
+    if ($('.case-byline')) tl.from('.case-byline', { y: 12, autoAlpha: 0 }, 0.65);
+    if ($('.stat-strip')) tl.from('.stat-strip', { y: 16, autoAlpha: 0 }, 0.7);
+    if ($('.detail-hero .case-figure')) tl.from('.detail-hero .case-figure', { y: 40, autoAlpha: 0, duration: 1.3 }, 0.85);
 
     reveal();
     return tl;
@@ -205,7 +209,7 @@
   }
 
   function cards() {
-    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window');
+    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure');
     gsap.set(targets, { y: 48, autoAlpha: 0 });
     ScrollTrigger.batch(targets, {
       start: 'top 90%',
