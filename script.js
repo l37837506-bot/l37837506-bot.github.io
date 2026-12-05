@@ -1,17 +1,21 @@
 /* Motion layer — GSAP 3.13 with ScrollTrigger and SplitText.
    Progressive enhancement only: without JS, without the CDN, or with
    prefers-reduced-motion, the page stays fully readable and static. */
-// Language switch (KO · EN): on the main page, land on the same section in the other language.
+// Language switch (KO · EN): land on the same section in the other language.
 (function () {
   var onMain = !document.querySelector('.detail-hero');
   Array.prototype.forEach.call(document.querySelectorAll('.lang-switch a[hreflang]'), function (link) {
     link.addEventListener('click', function () {
-      if (!onMain || link.getAttribute('aria-current') === 'page') return;
+      if (link.getAttribute('aria-current') === 'page') return;
       // The section whose top has passed 40% of the viewport, same rule as the nav highlight.
+      // Main page: the nav's sections. Detail pages: any section with an id (e.g. #analysis).
       var hash = '';
-      Array.prototype.forEach.call(document.querySelectorAll('.nav-links a[href^="#"]'), function (a) {
-        var el = document.getElementById(a.getAttribute('href').slice(1));
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) hash = a.getAttribute('href');
+      var ids = onMain
+        ? Array.prototype.map.call(document.querySelectorAll('.nav-links a[href^="#"]'), function (a) { return a.getAttribute('href').slice(1); })
+        : Array.prototype.map.call(document.querySelectorAll('main section[id]'), function (s) { return s.id; });
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) hash = '#' + id;
       });
       link.href = link.href.split('#')[0] + hash;
     });
@@ -209,7 +213,7 @@
   }
 
   function cards() {
-    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure');
+    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure, .result-head');
     gsap.set(targets, { y: 48, autoAlpha: 0 });
     ScrollTrigger.batch(targets, {
       start: 'top 90%',
