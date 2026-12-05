@@ -57,6 +57,12 @@
       li.appendChild(a);
       ol.appendChild(li);
     });
+    if (cls === 'toc-rail') {
+      var bar = document.createElement('span');
+      bar.className = 'toc-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      ol.appendChild(bar);
+    }
     nav.appendChild(title);
     nav.appendChild(ol);
     return nav;
@@ -67,20 +73,43 @@
   (hero.querySelector('.container') || hero).appendChild(chips);
   document.body.classList.add('has-toc');
 
+  var railOl = rail.querySelector('ol');
+  var progress = rail.querySelector('.toc-progress');
   var pager = document.querySelector('.detail-more');
   var links = [rail.querySelectorAll('a'), chips.querySelectorAll('a')];
   var queued = false;
   function update() {
     queued = false;
     var vh = window.innerHeight;
+    var line = vh * 0.4;
     var current = -1;
-    items.forEach(function (it, i) { if (it.el.getBoundingClientRect().top <= vh * 0.4) current = i; });
+    items.forEach(function (it, i) { if (it.el.getBoundingClientRect().top <= line) current = i; });
     links.forEach(function (list) {
       Array.prototype.forEach.call(list, function (a, i) {
         if (i === current) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
+        a.classList.toggle('is-past', i < current);
       });
     });
+    // Track runs from the first node to the last; the fill follows progress through the current section.
+    var railLinks = links[0];
+    if (railLinks.length && railLinks[0].offsetHeight) {
+      var centers = Array.prototype.map.call(railLinks, function (a) { return a.offsetTop + a.offsetHeight / 2; });
+      var c0 = centers[0], cN = centers[centers.length - 1];
+      railOl.style.setProperty('--t0', c0 + 'px');
+      railOl.style.setProperty('--th', (cN - c0) + 'px');
+      var fill = 0;
+      if (current >= 0) {
+        fill = centers[current] - c0;
+        if (current < items.length - 1) {
+          var a0 = items[current].el.getBoundingClientRect().top;
+          var a1 = items[current + 1].el.getBoundingClientRect().top;
+          var f = Math.max(0, Math.min(1, (line - a0) / Math.max(1, a1 - a0)));
+          fill += f * (centers[current + 1] - centers[current]);
+        }
+      }
+      progress.style.height = fill + 'px';
+    }
     // Show the rail once the hero has scrolled away; hide it only where it would overlap the pager cards.
     // The hero (and its photo) must be fully above the rail before it appears, so they never overlap.
     var pastHero = hero.getBoundingClientRect().bottom < rail.getBoundingClientRect().top - 16;

@@ -1330,44 +1330,82 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 /* ---------- On-page contents (detail pages; built by script.js) ---------- */
 
 .toc-title {
-  margin-bottom: 10px;
-  font: 500 11.5px var(--mono);
-  letter-spacing: 0.1em;
+  margin: 0 0 14px 24px;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.toc-num { font: 500 12px/1.6 var(--mono); }
+.toc-num { font: 500 11px/1 var(--mono); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 .toc-rail { display: none; }
-.toc-rail ol { border-left: 1px solid var(--line); }
+/* A thin track with one node per section; the accent fill follows reading progress */
+.toc-rail ol { position: relative; }
+.toc-rail ol::before,
+.toc-progress {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: var(--t0, 0);
+  width: 1px;
+  border-radius: 1px;
+}
+.toc-rail ol::before { height: var(--th, 0); background: var(--line); }
+.toc-progress { height: 0; background: var(--accent); transition: height 0.18s ease-out; }
 .toc-rail a {
-  display: flex;
-  gap: 10px;
-  margin-left: -1px;
-  padding: 7px 0 7px 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 8px 0 8px 24px;
   font-size: 13.5px;
   line-height: 1.45;
+  letter-spacing: -0.005em;
   color: var(--muted);
   text-decoration: none;
-  border-left: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.2s;
 }
+.toc-rail a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.toc-rail .toc-num { color: #8C959F; transition: color 0.2s; }
 .toc-rail a:hover { color: var(--ink); }
-.toc-rail a[aria-current] { font-weight: 600; color: var(--accent); border-left-color: var(--accent); }
-.toc-inline { margin-top: 32px; }
-.toc-inline ol { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-rail a:hover::before { border-color: var(--accent); }
+.toc-rail a.is-past { color: var(--text); }
+.toc-rail a.is-past::before { background: var(--accent); border-color: var(--accent); }
+.toc-rail a[aria-current] { font-weight: 600; color: var(--ink); }
+.toc-rail a[aria-current] .toc-num { color: var(--accent); }
+.toc-rail a[aria-current]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: scale(1.15);
+}
+.toc-rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.toc-inline { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.toc-inline .toc-title { margin: 0 0 12px; }
+.toc-inline ol { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .toc-inline a {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  font-size: 13.5px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
   color: var(--text);
   text-decoration: none;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
-.toc-inline a:hover { color: var(--ink); border-color: var(--line-strong); }
+.toc-inline a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .toc-inline .toc-num { color: var(--accent); }
 @media (min-width: 1280px) {
   /* Reserve room on the right so the contents rail never sits on top of the content */
