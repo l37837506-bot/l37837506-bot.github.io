@@ -82,7 +82,8 @@
       });
     });
     // Show the rail once the hero has scrolled away; hide it only where it would overlap the pager cards.
-    var pastHero = hero.getBoundingClientRect().bottom < vh * 0.5;
+    // The hero (and its photo) must be fully above the rail before it appears, so they never overlap.
+    var pastHero = hero.getBoundingClientRect().bottom < rail.getBoundingClientRect().top - 16;
     var nearEnd = pager ? pager.getBoundingClientRect().top < rail.getBoundingClientRect().bottom + 48 : false;
     rail.classList.toggle('is-visible', pastHero && !nearEnd);
   }

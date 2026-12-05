@@ -1370,7 +1370,7 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 .toc-inline a:hover { color: var(--ink); border-color: var(--line-strong); }
 .toc-inline .toc-num { color: var(--accent); }
 @media (min-width: 1280px) {
-  /* Reserve a right-hand column for the contents rail */
+  /* Reserve room on the right so the contents rail never sits on top of the content */
   .has-toc .sec-layout { padding-right: calc(var(--gutter) + 216px); }
   .has-toc .data-strip > li { padding: 16px 14px; }
   .has-toc .data-strip .stat-value { font-size: 24px; }
@@ -1380,7 +1380,7 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
     position: fixed;
     z-index: 20;
     top: calc(var(--nav-h) + 40px);
-    right: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    right: max(24px, calc((100vw - var(--max)) / 2 - 216px));
     width: 184px;
     opacity: 0;
     visibility: hidden;
@@ -1388,6 +1388,10 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
     transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
   }
   .toc-rail.is-visible { opacity: 1; visibility: visible; transform: none; }
+}
+@media (min-width: 1680px) {
+  /* Wide enough for the rail to sit outside the content column: no need to narrow the content */
+  .has-toc .sec-layout { padding-right: var(--gutter); }
 }
 
 /* Row-header tables (study facts) */
