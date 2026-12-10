@@ -1,0 +1,20 @@
+# AI 크롤러: 이미지 폴더 접근 금지
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-ai
+Disallow: /assets/
+
+# 그 외 일반 검색엔진은 허용
+User-agent: *
+Allow: /
