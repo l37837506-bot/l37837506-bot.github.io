@@ -499,3 +499,29 @@
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   });
 })();
+
+// ---- Visit log (visits.l37837506.workers.dev) ----
+// Open any page once with ?owner=1 to stop counting your own visits in that browser
+// (?owner=0 turns counting back on).
+;(function () {
+  var ENDPOINT = 'https://visits.l37837506.workers.dev/hit';
+  try {
+    if (/[?&]owner=1\b/.test(location.search)) localStorage.setItem('cl-owner', '1');
+    if (/[?&]owner=0\b/.test(location.search)) localStorage.removeItem('cl-owner');
+    if (localStorage.getItem('cl-owner') === '1') return;
+  } catch (e) { /* storage blocked: count the visit anyway */ }
+
+  var data = JSON.stringify({
+    page: location.pathname,
+    referrer: document.referrer || '',
+    lang: navigator.language || '',
+    screen: window.screen ? screen.width + 'x' + screen.height : ''
+  });
+  try {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(ENDPOINT, new Blob([data], { type: 'text/plain' }));
+    } else {
+      fetch(ENDPOINT, { method: 'POST', body: data, keepalive: true, mode: 'no-cors' });
+    }
+  } catch (e) { /* never break the page */ }
+})();
