@@ -322,7 +322,7 @@
   }
 
   function cards() {
-    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure, .result-head, .slide-grid figure, .agenda > li');
+    var targets = $$('.work-grid > li, .skill-card, .degree, .cert, .project-card, .project-row, .contact-card, .feature, .pager-link, .code-window, .flow-step, .chart-card, .findings > li, .sec-body .case-figure, .result-head, .slide-grid figure, .agenda > li').filter(function (el) { return !el.closest('[data-project-archive]'); });
     gsap.set(targets, { y: 48, autoAlpha: 0 });
     ScrollTrigger.batch(targets, {
       start: 'top 90%',
@@ -524,4 +524,31 @@
       fetch(ENDPOINT, { method: 'POST', body: data, keepalive: true, mode: 'no-cors' });
     }
   } catch (e) { /* never break the page */ }
+})();
+
+// Project archive: keep all links readable when JavaScript is unavailable.
+;(function () {
+  var archive = document.querySelector('[data-project-archive]');
+  var toolbar = document.querySelector('[data-project-toolbar]');
+  if (!archive || !toolbar) return;
+  var buttons = Array.prototype.slice.call(toolbar.querySelectorAll('[data-filter]'));
+  var items = Array.prototype.slice.call(archive.querySelectorAll('[data-category]'));
+  var count = toolbar.querySelector('.project-count');
+  var ko = document.documentElement.lang === 'ko';
+  function select(category) {
+    var visible = 0;
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    });
+    items.forEach(function (item) {
+      item.hidden = category !== 'all' && item.dataset.category !== category;
+      if (!item.hidden) visible++;
+    });
+    count.textContent = ko ? visible + '개 프로젝트' : visible + (visible === 1 ? ' project' : ' projects');
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { select(button.dataset.filter); });
+  });
+  toolbar.hidden = false;
 })();

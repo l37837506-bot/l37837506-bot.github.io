@@ -1598,3 +1598,36 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 .degree-note { margin-top: 12px; max-width: 42em; font-size: 14px; color: var(--muted); }
 .skills-languages { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; font-size: 14px; color: var(--muted); }
 .skills-languages strong { color: var(--ink); }
+
+/* Portfolio archive and grouped background */
+.portfolio-nav .nav-links { gap: clamp(14px, 1.8vw, 26px); }
+.portfolio-nav .nav-links a { white-space: nowrap; }
+.project-intro { margin-bottom: 18px; font-size: 15px; color: var(--muted); }
+.project-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.project-toolbar[hidden], .project-archive > li[hidden] { display: none !important; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-filter { appearance: none; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 8px 13px; background: var(--bg); color: var(--muted); font: 500 13px/1.4 var(--sans); cursor: pointer; }
+.project-filter:hover { border-color: var(--accent); color: var(--accent); }
+.project-filter[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.project-count { font: 500 12px/1.5 var(--mono); color: var(--muted); }
+.project-archive { gap: 12px; }
+.project-archive .project-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 22px 26px; }
+.project-archive .project-row-title { font-size: 20px; margin-top: 6px; }
+.project-archive .project-row .tags { margin-top: 12px; }
+.background-group { scroll-margin-top: calc(var(--nav-h) + 20px); min-width: 0; }
+.background-group + .background-group { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.background-heading { margin-bottom: 22px; font-size: 13px; }
+#education .sec-label { overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+  .portfolio-page { --nav-h: 104px; }
+  .portfolio-nav .nav-inner { display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-rows: 62px 42px; gap: 0 12px; }
+  .portfolio-nav .logo { grid-column: 1; grid-row: 1; }
+  .portfolio-nav .nav-actions { grid-column: 3; grid-row: 1; }
+  .portfolio-nav nav { grid-column: 1 / -1; grid-row: 2; min-width: 0; align-self: stretch; overflow-x: auto; scrollbar-width: thin; }
+  .portfolio-nav .nav-links { display: flex; align-items: center; gap: 20px; width: max-content; min-height: 38px; padding: 0 3px; }
+  .portfolio-nav .nav-links a { display: block; padding: 5px 0; font-size: 13px; }
+}
+@media (max-width: 767px) {
+  .project-archive .project-row { padding: 20px; }
+  .background-group + .background-group { margin-top: 36px; padding-top: 24px; }
+}
