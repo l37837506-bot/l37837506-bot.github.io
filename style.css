@@ -1583,3 +1583,18 @@ html[lang="ko"] .code-window pre { font-family: "JetBrains Mono", ui-monospace, 
 
   .to-top { right: 16px; bottom: 16px; }
 }
+
+/* Portfolio homepage: career focus and double-major emphasis */
+.hero-name { margin-bottom: 16px; }
+.hero-sub { max-width: 44em; }
+.career-groups { gap: 18px; }
+.career-focus { display: block; margin-bottom: 4px; color: var(--ink); }
+.career-groups li > span { display: block; }
+.degree-heading { margin-top: 18px; }
+.degrees-featured { margin-top: 10px; }
+.degrees-featured .degree { padding: 20px; border-top: 3px solid var(--accent); background: var(--accent-soft); }
+.degrees-featured .degree-name { font-size: clamp(17px, 1.8vw, 21px); overflow-wrap: anywhere; }
+.degree-focus { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.degree-note { margin-top: 12px; max-width: 42em; font-size: 14px; color: var(--muted); }
+.skills-languages { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+.skills-languages strong { color: var(--ink); }
